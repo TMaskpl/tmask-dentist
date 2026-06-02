@@ -1,0 +1,185 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+/* ──────────────────────────────────────────────────────────
+   DentAria — playful yellow design tokens (Tailwind 4 @theme)
+   ────────────────────────────────────────────────────────── */
+@theme {
+  /* Brand palette */
+  --color-sunny: #ffc83d;
+  --color-sunny-soft: #ffe9a8;
+  --color-sunny-dark: #f0b429;
+  --color-cream: #fffbf0;
+  --color-cream-deep: #fff3d6;
+  --color-ink: #1f1b16;
+  --color-ink-soft: #6b6256;
+  --color-mint: #9bd8c4;
+
+  /* Fonts (wired from next/font in layout.tsx) */
+  --font-display: var(--font-fredoka), ui-sans-serif, system-ui, sans-serif;
+  --font-sans: var(--font-nunito), ui-sans-serif, system-ui, sans-serif;
+
+  /* shadcn semantic tokens mapped to the playful palette */
+  --color-background: var(--color-cream);
+  --color-foreground: var(--color-ink);
+  --color-card: #ffffff;
+  --color-card-foreground: var(--color-ink);
+  --color-popover: #ffffff;
+  --color-popover-foreground: var(--color-ink);
+  --color-primary: var(--color-sunny);
+  --color-primary-foreground: var(--color-ink);
+  --color-secondary: var(--color-sunny-soft);
+  --color-secondary-foreground: var(--color-ink);
+  --color-muted: var(--color-cream-deep);
+  --color-muted-foreground: var(--color-ink-soft);
+  --color-accent: var(--color-sunny-soft);
+  --color-accent-foreground: var(--color-ink);
+  --color-destructive: #e5484d;
+  --color-destructive-foreground: #ffffff;
+  --color-border: #f1e6cf;
+  --color-input: #f1e6cf;
+  --color-ring: var(--color-sunny-dark);
+
+  /* Large radii — friendly, rounded */
+  --radius: 1.25rem;
+  --radius-sm: calc(var(--radius) - 0.5rem);
+  --radius-md: calc(var(--radius) - 0.25rem);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 0.5rem);
+
+  /* Custom keyframes */
+  --animate-fade-up: fade-up 0.7s cubic-bezier(0.16, 1, 0.3, 1) both;
+  --animate-fade-in: fade-in 0.7s ease both;
+  --animate-float: float 6s ease-in-out infinite;
+  --animate-wiggle: wiggle 2.5s ease-in-out infinite;
+}
+
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(1.5rem);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes float {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-12px);
+  }
+}
+
+@keyframes wiggle {
+  0%,
+  100% {
+    transform: rotate(-3deg);
+  }
+  50% {
+    transform: rotate(3deg);
+  }
+}
+
+@layer base {
+  * {
+    border-color: var(--color-border);
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background-color: var(--color-background);
+    color: var(--color-foreground);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-display);
+    letter-spacing: -0.01em;
+  }
+
+  ::selection {
+    background-color: var(--color-sunny);
+    color: var(--color-ink);
+  }
+
+  :focus-visible {
+    outline: 3px solid var(--color-sunny-dark);
+    outline-offset: 2px;
+    border-radius: 0.25rem;
+  }
+}
+
+/* Staggered reveal helpers (preserve old anim-fade-up + delays) */
+@layer utilities {
+  .anim-fade-up {
+    animation: var(--animate-fade-up);
+  }
+  .anim-fade-in {
+    animation: var(--animate-fade-in);
+  }
+  .anim-float {
+    animation: var(--animate-float);
+  }
+  .anim-wiggle {
+    animation: var(--animate-wiggle);
+  }
+  .d100 {
+    animation-delay: 0.1s;
+  }
+  .d200 {
+    animation-delay: 0.2s;
+  }
+  .d300 {
+    animation-delay: 0.3s;
+  }
+  .d400 {
+    animation-delay: 0.4s;
+  }
+  .d500 {
+    animation-delay: 0.5s;
+  }
+  .d600 {
+    animation-delay: 0.6s;
+  }
+
+  /* Hand-drawn wavy underline used under accent words */
+  .underline-doodle {
+    position: relative;
+    display: inline-block;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
