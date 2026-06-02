@@ -1,3 +1,8 @@
+> ⚠️ **DOKUMENT NIEAKTUALNY (ARCHIWALNY).** Opisany niżej kierunek „Luxury Dental Spa”
+> (teal + Cormorant) został **porzucony**. Obowiązujący kierunek wizualny to playful
+> żółć — patrz `docs/docs/DESIGN_SYSTEM.md` oraz referencja w `docs/docs/design/references/`.
+> Zostawione wyłącznie jako historia decyzji.
+
 # DentAria — Propozycja Projektu Graficznego
 
 ## Koncepcja wizualna
