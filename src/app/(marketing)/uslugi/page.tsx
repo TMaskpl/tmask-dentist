@@ -37,7 +37,7 @@ export default function UslugiPage() {
               </div>
 
               <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
-                {services.map(({ title, desc, price, time }) => (
+                {services.map(({ title, desc, time }) => (
                   <div
                     key={title}
                     className="group rounded-3xl border-2 border-border bg-white p-6 transition-all duration-200 hover:-translate-y-1 hover:border-sunny hover:shadow-lg"
@@ -48,10 +48,7 @@ export default function UslugiPage() {
                     <p className="mt-2 text-sm leading-relaxed text-ink-soft">
                       {desc}
                     </p>
-                    <div className="mt-5 flex items-center justify-between border-t-2 border-border pt-4">
-                      <span className="rounded-full bg-sunny-soft px-3 py-1 text-sm font-bold text-ink">
-                        {price}
-                      </span>
+                    <div className="mt-5 flex items-center justify-end border-t-2 border-border pt-4">
                       <span className="flex items-center gap-1.5 text-xs font-semibold text-ink-soft">
                         <Clock className="size-3.5" />
                         {time}
