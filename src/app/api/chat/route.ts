@@ -37,7 +37,10 @@ export async function POST(req: Request) {
     );
   }
 
-  const result = await postToN8n<ChatResponse>(n8nUrls.chat, parsed.data);
+  const result = await postToN8n<ChatResponse>(n8nUrls.chat, {
+    chatInput: parsed.data.message,
+    sessionId: parsed.data.sessionId,
+  });
 
   if (!result.ok) {
     // Brak konfiguracji lub błąd n8n → przyjazny fallback (status 200, by UI pokazało tekst).
@@ -47,10 +50,14 @@ export async function POST(req: Request) {
     );
   }
 
+  // n8n chatTrigger zwraca { output } przez agenta; fallback na reply dla innych workflow
+  const rawData = result.data as Record<string, unknown>;
   const reply =
-    typeof result.data?.reply === "string" && result.data.reply.length > 0
-      ? result.data.reply
-      : FALLBACK_REPLY;
+    (typeof rawData?.output === "string" && rawData.output.length > 0
+      ? rawData.output
+      : typeof result.data?.reply === "string" && result.data.reply.length > 0
+        ? result.data.reply
+        : null) ?? FALLBACK_REPLY;
 
   return NextResponse.json(
     { reply, sessionId: parsed.data.sessionId },
