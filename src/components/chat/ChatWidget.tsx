@@ -25,8 +25,16 @@ export default function ChatWidget() {
   const scrollRef = useRef<HTMLDivElement>(null);
 
   // sessionId stały w obrębie sesji (jedna rozmowa).
+  // Fallback dla HTTP (brak secure context — crypto.randomUUID niedostępne).
   useEffect(() => {
-    setSessionId(crypto.randomUUID());
+    const id =
+      typeof crypto !== "undefined" && typeof crypto.randomUUID === "function"
+        ? crypto.randomUUID()
+        : "xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx".replace(/[xy]/g, (c) => {
+            const r = (Math.random() * 16) | 0;
+            return (c === "x" ? r : (r & 0x3) | 0x8).toString(16);
+          });
+    setSessionId(id);
   }, []);
 
   useEffect(() => {
