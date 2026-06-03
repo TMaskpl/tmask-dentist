@@ -6,7 +6,7 @@ Demo strony dla kliniki dentystycznej zbudowane w **Next.js 15** z chatbotem AI 
 
 ---
 
-## Co robi ta aplikacja
+## Co robi ta aplikacja !
 
 - **Strona prezentacyjna** — 4 podstrony: główna, usługi, o nas, rezerwacje
 - **Chatbot AI** — asystent odpowiadający na pytania pacjentów (OpenRouter / nvidia/nemotron)
