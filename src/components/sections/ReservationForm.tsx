@@ -20,10 +20,11 @@ import { rezerwacjaSchema, type RezerwacjaRequest } from "@/lib/validation/rezer
 import { opcjeUslug } from "@/content/uslugi";
 import { kontakt } from "@/content/kontakt";
 
-type Status = "idle" | "success" | "fallback";
+type Status = "idle" | "success" | "fallback" | "taken";
 
 export default function ReservationForm() {
   const [status, setStatus] = useState<Status>("idle");
+  const [takenMsg, setTakenMsg] = useState<string | null>(null);
   const today = new Date().toISOString().split("T")[0];
 
   const {
@@ -41,6 +42,7 @@ export default function ReservationForm() {
       telefon: "",
       usluga: "",
       termin: "",
+      godzina: "",
       wiadomosc: "",
       _hp: "",
     },
@@ -55,9 +57,12 @@ export default function ReservationForm() {
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(values),
       });
-      const data: { ok: boolean; fallback?: boolean } = await res.json();
+      const data: { ok: boolean; fallback?: boolean; message?: string } = await res.json();
       if (data.ok) {
         setStatus("success");
+      } else if (data.message) {
+        setTakenMsg(data.message);
+        setStatus("taken");
       } else {
         setStatus("fallback");
       }
@@ -114,6 +119,12 @@ export default function ReservationForm() {
         </div>
       )}
 
+      {status === "taken" && takenMsg && (
+        <div className="mt-6 rounded-2xl border-2 border-destructive/40 bg-destructive/5 px-4 py-3 text-sm font-semibold text-destructive">
+          {takenMsg}
+        </div>
+      )}
+
       {/* honeypot — ukryte, dla botów */}
       <div className="absolute left-[-9999px]" aria-hidden="true">
         <label htmlFor="_hp">Nie wypełniaj</label>
@@ -137,7 +148,7 @@ export default function ReservationForm() {
           )}
         </div>
         <div>
-          <Label htmlFor="telefon">Telefon</Label>
+          <Label htmlFor="telefon">Telefon *</Label>
           <Input
             id="telefon"
             type="tel"
@@ -152,7 +163,7 @@ export default function ReservationForm() {
             </p>
           )}
         </div>
-        <div>
+        <div className="sm:col-span-2">
           <Label htmlFor="email">E-mail *</Label>
           <Input
             id="email"
@@ -181,6 +192,24 @@ export default function ReservationForm() {
           {errors.termin && (
             <p className="mt-1.5 text-xs font-semibold text-destructive">
               {errors.termin.message}
+            </p>
+          )}
+        </div>
+        <div>
+          <Label htmlFor="godzina">Godzina *</Label>
+          <Input
+            id="godzina"
+            type="time"
+            min="08:00"
+            max="20:00"
+            step={1800}
+            className="mt-2"
+            aria-invalid={!!errors.godzina}
+            {...register("godzina")}
+          />
+          {errors.godzina && (
+            <p className="mt-1.5 text-xs font-semibold text-destructive">
+              {errors.godzina.message}
             </p>
           )}
         </div>

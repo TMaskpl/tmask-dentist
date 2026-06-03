@@ -51,6 +51,14 @@ export async function POST(req: Request) {
     );
   }
 
+  // n8n zwróciło 200 ale z ok:false — np. "termin zajęty". Przekazujemy message do UI.
+  if (result.data?.ok === false) {
+    return NextResponse.json(
+      { ok: false, message: result.data.message },
+      { status: 200 },
+    );
+  }
+
   return NextResponse.json(
     { ok: true, ref: result.data?.ref },
     { status: 200 },

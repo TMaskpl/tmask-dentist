@@ -7,6 +7,8 @@ export interface RezerwacjaAck {
   ref?: string;
   /** true gdy n8n nieskonfigurowane — UI pokazuje fallback. */
   fallback?: boolean;
+  /** Wiadomość od n8n np. "termin zajęty". */
+  message?: string;
 }
 
 /** Kategoria usług prezentowana na /uslugi. */
